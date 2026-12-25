@@ -9,11 +9,12 @@ app.use("/things", things);
 
 app.get("/", (req, res) => {
   //handle root
+  res.send('hello root')
 });
 
 app.listen(port, (err) => {
   if (err) {
     console.log("Error: ", err);
   }
-  console.log(`Listening on port: , ${port}  `);
+  console.log(`Listening on port:  ${port}  `);
 });
