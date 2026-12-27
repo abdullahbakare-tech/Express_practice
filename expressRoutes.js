@@ -1,6 +1,8 @@
 const express = require("express");
 
 const app = express();
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
 
 app.get("/", (req, res) => {
   res.send("Homepage");
@@ -54,6 +56,11 @@ app.get("/show-language", (req, res) => {
   const lang = req.headers["accept-language"];
   res.send(`Your language is: ${lang}`);
 });
+
+app.post('/register', (req, res)=>{
+  res.send(req.body);
+
+})
 
 //always put the app.listen at the end of the file
 app.listen(3000, (req, res) => {
