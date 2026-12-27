@@ -15,6 +15,19 @@ app.get("/dogs", () => {
 app.post('/chickens', (req, res)=>{
     res.send("Your chicken was created")
 })
+
+const greetings = {
+  en: "hello",
+  fr: "bonjour",
+  ic: "hallo",
+  js: "konnichiwa",
+};
+
+app.get('/greet/:language/:color',(req,res)=>{
+  console.log(req.params)
+    res.send('Greetings')
+})
+
 //always put the app.listen at the end of the file
 app.listen(3000, (req, res) => {
   console.log("Server on port 3000 has been activated");
